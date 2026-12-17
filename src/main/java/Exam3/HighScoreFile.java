@@ -33,7 +33,7 @@ public class HighScoreFile {
         return data;
     }
 
-    public void load() {
+    public void load() throws NumberFormatException {
         ArrayList<String> data = readData();
         for (String s : data) {
             String[] splitted = s.split(",");

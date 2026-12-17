@@ -5,12 +5,12 @@ import java.util.Scanner;
 public class TextUI {
     private static Scanner scanner = new Scanner(System.in);
     public static String promptText(String msg) {
-        dissplaymesage(msg);
+        dissplayMesage(msg);
         String prompt = scanner.nextLine();
         return prompt;
     }
 
-    public static void dissplaymesage(String msg) {
+    public static void dissplayMesage(String msg) {
         System.out.println(msg);
     }
 

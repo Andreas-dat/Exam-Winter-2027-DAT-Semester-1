@@ -17,7 +17,7 @@ public class Thermostat {
             System.out.println(temperature + "is outside of range");
             return false;
         }
-        System.out.println("Temperature has been se to " + temperature);
+        System.out.println("Temperature has been set to " + temperature);
         targetTemperature = temperature;
         return true;
     }

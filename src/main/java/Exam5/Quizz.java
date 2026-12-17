@@ -25,10 +25,10 @@ public class Quizz {
                    score++;
                }
            }
-           TextUI.dissplaymesage("You got " + score + "/" + questions.size() + " correct");
+           TextUI.dissplayMesage("You got " + score + "/" + questions.size() + " correct");
 
           if(!TextUI.promptBinary("Do you wanna play again Y/n"))  {
-              TextUI.dissplaymesage("Okay bye bye :)");
+              TextUI.dissplayMesage("Okay bye bye :)");
               play = false;
           }
           score = START_SCORE;
