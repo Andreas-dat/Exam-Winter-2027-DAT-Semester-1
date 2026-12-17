@@ -15,7 +15,7 @@ public class Library {
 
 
     public boolean borrowBook(String title) {
-        Book book = bookExsists(title);
+        Book book = findBookOnTitle(title);
             if(book != null) {
                 if(book.getIsBorrowed()) {
                     System.out.println("Sadly " + title + " is already loaned out");
@@ -30,7 +30,7 @@ public class Library {
     }
 
     public void returnBook(String title) {
-        Book returnedBook = bookExsists(title);
+        Book returnedBook = findBookOnTitle(title);
         if(returnedBook != null) {
             System.out.println("Thank you for returning " + title);
             returnedBook.setIsBorrowed(false);
@@ -39,7 +39,7 @@ public class Library {
         System.out.println("We dont have such a book with the title: " + title);
     }
 
-    private Book bookExsists(String title) {
+    private Book findBookOnTitle(String title) {
         for(Book book : books) {
             if(book.getTitle().equalsIgnoreCase(title)){
                return book;

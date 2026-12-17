@@ -8,18 +8,26 @@ public class Thermostat {
 
     public Thermostat(String room, double targetTemperature, double minTemperature, double maxTemperature) {
         this.room = room;
-        this.targetTemperature = targetTemperature;
         this.minTemperature = minTemperature;
         this.maxTemperature = maxTemperature;
-    }
-    public boolean setTargetTemperatre(double temperature) {
-        if(temperature > maxTemperature || temperature < minTemperature) {
-            System.out.println(temperature + "is outside of range");
-            return false;
+        if(validTemperature(targetTemperature)) {
+            this.targetTemperature = targetTemperature;
         }
-        System.out.println("Temperature has been set to " + temperature);
-        targetTemperature = temperature;
-        return true;
+    }
+
+    private boolean validTemperature(double temperature) {
+        return temperature <= maxTemperature && temperature >= minTemperature;
+    }
+
+
+    public boolean setTargetTemperatre(double temperature) {
+        if(validTemperature(temperature)) {
+            System.out.println("Temperature in" + room + " has been set to " + temperature);
+            targetTemperature = temperature;
+            return true;
+        }
+        System.out.println(temperature + " is out of range");
+        return false;
     }
 
     public void increaseTemperature() {
