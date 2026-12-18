@@ -1,5 +1,9 @@
 package Exam1;
 
+import java.util.Objects;
+
+import static java.util.Objects.hash;
+
 public class Thermostat {
     private String room;
     private double targetTemperature;
@@ -41,4 +45,21 @@ public class Thermostat {
     public double getTargetTemperature() {
         return targetTemperature;
     }
+
+
+    @Override
+    public boolean equals(Object o) {
+        if(o == null || this == o || !(o instanceof Thermostat)) {
+            return super.equals(o);
+        }
+        Thermostat thermostat = (Thermostat) o;
+        return this.room.equals(thermostat.room) && this.targetTemperature == thermostat.targetTemperature;
+    }
+
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.minTemperature);
+    }
+
 }
